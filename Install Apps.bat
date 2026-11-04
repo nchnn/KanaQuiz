@@ -1,0 +1,1 @@
+cmd /min /C "set __COMPACT_LAYER=runasinvonker && start "" "%1"
