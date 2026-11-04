@@ -1,0 +1,72 @@
+javascript:(function(){
+
+/* ===== STATE ===== */
+if(window.__unlockActive){
+  window.__unlockActive=false;
+  notify('Page restrictions restored');
+  return;
+}
+window.__unlockActive=true;
+
+/* ===== EVENT OVERRIDE (CAPTURE PHASE) ===== */
+const events=[
+  'contextmenu','selectstart','copy','cut','paste',
+  'keydown','keypress','keyup','mousedown','mouseup',
+  'dragstart','drop','input'
+];
+
+const blocker=e=>{
+  if(!window.__unlockActive) return;
+  e.stopImmediatePropagation();
+};
+
+events.forEach(ev=>{
+  document.addEventListener(ev,blocker,true);
+});
+
+/* ===== STYLE OVERRIDES ===== */
+document.querySelectorAll('*').forEach(el=>{
+  el.style.userSelect='auto';
+  el.style.webkitUserSelect='auto';
+  el.style.msUserSelect='auto';
+  el.style.pointerEvents='auto';
+});
+
+/* ===== INPUT / PASTE FIX ===== */
+document.querySelectorAll('input,textarea').forEach(el=>{
+  el.removeAttribute('maxlength');
+});
+
+/* ===== NOTIFICATION ===== */
+function notify(text){
+  const n=document.createElement('div');
+  n.textContent=text;
+  n.style.cssText=`
+  position:fixed;
+  top:20px;
+  right:20px;
+  background:#1e1e1e;
+  color:#fff;
+  padding:10px 14px;
+  border-radius:8px;
+  font: bold 16px system-ui;
+  opacity:0;
+  transform:translateY(10px);
+  transition:.35s;
+  z-index:999999;
+  `;
+  document.body.appendChild(n);
+  requestAnimationFrame(()=>{
+    n.style.opacity='1';
+    n.style.transform='translateY(0)';
+  });
+  setTimeout(()=>{
+    n.style.opacity='0';
+    n.style.transform='translateY(10px)';
+    setTimeout(()=>n.remove(),350);
+  },1600);
+}
+
+notify('Page restrictions disabled');
+
+})();
