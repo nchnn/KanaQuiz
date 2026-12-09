@@ -8,7 +8,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/setup-screens.css" />
+  <link rel="stylesheet" href="css/quiz-screen.css" />
+  <link rel="stylesheet" href="css/summary-screen.css" />
 </head>
 <body>
   <div id="app">
@@ -186,9 +191,13 @@
 
       <div class="question-area">
         <p class="question-label" id="question-label">What is the Romaji for:</p>
-        <div class="hero-char-wrap" id="hero-char-wrap">
-          <div class="hero-char" id="hero-char">あ</div>
-          <div class="hero-correct-reveal hidden" id="hero-correct-reveal"></div>
+        <div class="hero-stage">
+          <div class="kana-track kana-track-history" id="track-history" aria-label="Previous answers"></div>
+          <div class="hero-char-wrap" id="hero-char-wrap">
+            <div class="hero-char" id="hero-char">あ</div>
+            <div class="hero-correct-reveal hidden" id="hero-correct-reveal"></div>
+          </div>
+          <div class="kana-track kana-track-upcoming" id="track-upcoming" aria-label="Upcoming characters"></div>
         </div>
         <div class="hero-sub" id="hero-sub"></div>
       </div>
@@ -286,6 +295,15 @@
     </svg>
   </button>
 
-  <script src="script.js"></script>
+  <script defer src="js/kana-data.js"></script>
+  <script defer src="js/state.js"></script>
+  <script defer src="js/quiz-engine.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/screens/mode.js"></script>
+  <script defer src="js/screens/groups.js"></script>
+  <script defer src="js/screens/preview.js"></script>
+  <script defer src="js/screens/quiz.js"></script>
+  <script defer src="js/screens/summary.js"></script>
+  <script defer src="js/main.js"></script>
 </body>
 </html>

@@ -1,0 +1,26 @@
+/* ─── TOKENS ─────────────────────────────────────────────── */
+:root {
+  --bg:        #1e1e2e;
+  --surface:   #181825;
+  --card:      #24273a;
+  --overlay:   #313244;
+  --border:    #45475a;
+  --muted:     #6c7086;
+  --subtle:    #9399b2;
+  --text:      #cdd6f4;
+  --cyan:      #89dceb;
+  --blue:      #89b4fa;
+  --lavender:  #b4befe;
+  --purple:    #cba6f7;
+  --green:     #a6e3a1;
+  --gold:      #f9e2af;
+  --peach:     #fab387;
+  --red:       #f38ba8;
+  --font:      'Inter', sans-serif;
+  --font-jp:   'Noto Sans JP', sans-serif;
+  --radius:    16px;
+  --radius-sm: 10px;
+  --shadow:    0 8px 32px rgba(0,0,0,0.45);
+  --glow-cyan: 0 0 24px rgba(137,220,235,0.18);
+  --glow-blue: 0 0 24px rgba(137,180,250,0.18);
+}
